@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Minha Doce Candy ❤️</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#ff9ecf,#ffd6ec);overflow:hidden;text-align:center}
+.container{padding:30px}
+h1{color:#ff2f7d}
+button{padding:12px 24px;border:none;border-radius:30px;font-size:18px;cursor:pointer;margin:10px}
+#yes{background:#ff2f7d;color:white}
+#no{background:#777;color:white;position:absolute}
+#msg{font-size:22px;color:#b30059;margin-top:20px}
+.float{position:fixed;opacity:.15;font-size:28px;font-weight:bold;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="float" style="top:10%;left:5%">❤️ I LOVE YOU GABRIELA ❤️</div>
+<div class="float" style="top:30%;right:5%">💕 I MISS YOU CANDY 💕</div>
+<div class="float" style="bottom:15%;left:8%">🐼 EU TE AMO 🐼</div>
+
+<div class="container">
+<h1>💖 Minha Doce Candy 💖</h1>
+<h2>Gabriela ❤️</h2>
+<p>Você ilumina meus dias. Quer namorar comigo? 🌹</p>
+<div style="font-size:90px">🐼💖</div>
+<button id="yes">SIM ❤️</button>
+<button id="no">NÃO 😢</button>
+<div id="msg"></div>
+</div>
+
+<script>
+const msgs=[
+"🥺 Tem certeza, minha Candy?",
+"🐼 O panda ficou triste...",
+"💕 Meu coração pertence a você.",
+"🌹 Pense mais uma vez.",
+"😘 Você é meu sonho favorito.",
+"❤️ Eu te amo infinitamente.",
+"🥰 Você ilumina meus dias.",
+"💖 Sinto sua falta todos os dias.",
+"🐼 Faça este panda feliz."
+];
+let i=0;
+const no=document.getElementById('no');
+no.style.left='55%'; no.style.top='60%';
+no.onclick=()=>{
+document.getElementById('msg').innerText=msgs[i%msgs.length];
+i++;
+no.style.left=Math.random()*(window.innerWidth-120)+'px';
+no.style.top=Math.random()*(window.innerHeight-60)+'px';
+};
+document.getElementById('yes').onclick=()=>{
+document.body.innerHTML='<div style="display:flex;height:100vh;align-items:center;justify-content:center;flex-direction:column"><h1>💖 ELA DISSE SIM 💖</h1><h2>Gabriela ❤️</h2><p>Hoje é um dos dias mais felizes da minha vida. Eu te amo! 🐼❤️</p></div>';
+};
+</script>
+</body>
+</html>
